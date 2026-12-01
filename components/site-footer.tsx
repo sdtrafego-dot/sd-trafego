@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { FacebookIcon, InstagramIcon } from '@/components/icons'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 
@@ -22,11 +23,17 @@ export function SiteFooter() {
           <div className="space-y-2 text-sm text-muted-foreground">
             <p className="font-medium text-foreground">SD Tráfego &amp; Dados • Cascavel - PR • Atendimento para todo o Brasil</p>
             <p>
-              WhatsApp:{' '}
+              WhatsApp:{
+                ' '
+              }
               <WhatsAppButton id="btn-whatsapp-footer" location="footer" className="hover:text-primary">
                 (45) 98815-6637
-              </WhatsAppButton>{' '}
-              <span aria-hidden>|</span> E-mail:{' '}
+              </WhatsAppButton>{
+                ' '
+              }
+              <span aria-hidden>|</span> E-mail:{
+                ' '
+              }
               <a href="mailto:contato@sdtrafego.com.br" className="hover:text-primary">
                 contato@sdtrafego.com.br
               </a>
@@ -51,9 +58,14 @@ export function SiteFooter() {
         </ul>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-muted-foreground">
-          © 2026 SD Tráfego &amp; Dados. Todos os direitos reservados.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 SD Tráfego &amp; Dados. Todos os direitos reservados.</p>
+          <nav aria-label="Links legais" className="flex flex-wrap items-center gap-4">
+            <Link href="/privacidade" className="transition-colors hover:text-primary">Política de Privacidade</Link>
+            <Link href="/termos" className="transition-colors hover:text-primary">Termos de Uso</Link>
+            <Link href="/exclusao-de-dados" className="transition-colors hover:text-primary">Exclusão de Dados</Link>
+          </nav>
+        </div>
       </div>
     </footer>
   )
